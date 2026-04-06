@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Teman</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <input type="radio" name="nav" id="dashboard" checked>
+    <input type="radio" name="nav" id="sifat">
+    <input type="radio" name="nav" id="kategori">
+    <input type="radio" name="nav" id="teman">
+    <input type="radio" name="nav" id="tugas">
+
+    <div id="layar-masuk">
+        <div class="box-login">
+            <div class="login-header">
+                <h2>Login CIRCLO</h2>
+                <p>Silakan masukkan nama Anda untuk melanjutkan</p>
+            </div>
+            <form id="form-login">
+                <label>Nama Pengguna</label>
+                <input type="text" id="nama-kamu" placeholder="Tulis nama kamu..." required>
+                <button type="submit">Masuk ke Dashboard</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="layar-app" style="display: none;">
+        
+        <div id="sidebar-overlay"></div>
+
+        <aside id="menu-kiri">
+            <div class="logo">
+                <span>CIRCLO</span>
+            </div>
+            <ul>
+                <li><label for="dashboard">Dashboard</label></li>
+                <li><label for="sifat">Tipe Kepribadian</label></li>
+                <li><label for="kategori">Daftar Kategori</label></li>
+                <li><label for="teman">Data Teman</label></li>
+                <li><label for="tugas">Tugas & Agenda</label></li>
+            </ul>
+        </aside>
+
+        <div id="area-utama">
+            
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="hamburger-menu" class="hamburger-btn">
+                        <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                    <h2 id="teks-sapaan">Halo!</h2>
+                </div>
+                <div class="info-waktu">
+                    <span id="hari-ini"></span>
+                    <span id="waktu-sekarang"></span>
+                </div>
+            </header>
+
+            <div class="konten-pembungkus">
+
+                <div class="halaman-box" id="hal-dashboard">
+                    <div class="flex-stat">
+                        <div class="kartu-angka">
+                            <span class="label-kecil">Total Teman</span>
+                            <div class="angka-gede" id="total-teman">0</div>
+                        </div>
+                        <div class="kartu-angka">
+                            <span class="label-kecil">Tren Hubungan</span>
+                            <div class="status-badge status-aman">Stabil</div>
+                        </div>
+                        <div class="kartu-angka">
+                            <span class="label-kecil">Tugas Tertunda</span>
+                            <div class="angka-gede" id="total-tugas">0</div>
+                        </div>
+                    </div>
+
+                    <div class="layout-grid">
+                        <div class="grid-kiri">
+                            <div class="papan">
+                                <h3>Daftar Kontak Prioritas</h3>
+                                <div class="list-data" id="list-prioritas">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid-kanan">
+                            <div class="papan">
+                                <h3>Pengingat Tugas</h3>
+                                <div class="list-data" id="list-tugas-dashboard">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="halaman-box" id="hal-sifat">
+                    <div class="layout-grid">
+                        <div class="grid-kiri">
+                            <div class="papan">
+                                <h3>Tambah Tipe Sifat</h3>
+                                <form action="#">
+                                    <label>Nama Sifat</label>
+                                    <input type="text" placeholder="Contoh: Humoris, Pendiam" required id="nama-sifat">
+                                    
+                                    <label>Deskripsi Singkat</label>
+                                    <textarea placeholder="Penjelasan sifatnya..." id="desc-sifat" rows="3"></textarea>
+                                    
+                                    <label>Warna Label</label>
+                                    <input type="color" id="warna-sifat">
+                                    
+                                    <button type="button" onclick="ambilSifat()">Simpan Sifat</button>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="grid-kanan">
+                            <div class="papan">
+                                <h3>Sifat Terdaftar</h3>
+                                <div class="list-data" id="list-sifat">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="halaman-box" id="hal-kategori">
+                    <div class="layout-grid">
+                        <div class="grid-kiri">
+                            <div class="papan">
+                                <h3>Tambah Kategori Baru</h3>
+                                <form action="#">
+                                    <label>Nama Kategori</label>
+                                    <input type="text" id="kategori-relasi" placeholder="Contoh: Teman SMP, Keluarga" required>
+                                    <label>Warna Label</label>
+                                    <input type="color" id="warna-kategori">
+                                    <button type="button" onclick="ambilKategori()">Simpan Kategori</button>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="grid-kanan">
+                            <div class="papan">
+                                <h3>Daftar Kategori</h3>
+                                <div class="list-data" id="list-data">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="halaman-box" id="hal-teman">
+                    <div class="header-aksi">
+                        <h3>Registrasi Data Teman</h3>
+                        <button id="openModal" class="btn-tambah">+ Tambah Teman</button>
+                    </div>
+
+                    <div class="modal" id="modal">
+                        <div class="papan modal-create"> 
+                            <h3>Form Data Teman</h3>
+                            <form action="#" autocomplete="off" id="formulir-crud-teman">
+                                <label>Nama Lengkap</label>
+                                <input type="text" id="nama" placeholder="Contoh: John Doe" required>
+
+                                <label>No WhatsApp</label>
+                                <input type="text" id="nomorHp" placeholder="628xxxx">
+
+                                <div class="form-row">
+                                    <div class="form-col">
+                                        <label>Jenis Kelamin</label>
+                                        <select id="kelamin">
+                                            <option>Laki-laki</option>
+                                            <option>Perempuan</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-col">
+                                        <label>Tanggal Lahir</label>
+                                        <input type="date" id="birth">
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-col">
+                                        <label>Kepribadian</label>
+                                        <select id="pilih-sifat-teman">
+                                            <option value="">-- Pilih Sifat --</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-col">
+                                        <label>Kategori Relasi</label>
+                                        <select id="pilih-kategori-teman">
+                                            <option value="">-- Pilih Kategori --</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="centang-favorit">
+                                    <input type="checkbox" id="fav-cek">
+                                    <label for="fav-cek">Tandai sebagai Teman Favorit</label>
+                                </div>
+
+                                <button type="button" class="btn-simpan" onclick="hasil()">Simpan Data</button>
+                            </form>
+                            <button id="closeModal" class="btn-tutup">Tutup</button>
+                        </div>
+                    </div>
+                        
+                    <div id="hasil" class="tabel-container"></div>
+                </div>
+
+                <div class="halaman-box" id="hal-tugas">
+                    <div class="header-aksi">
+                        <h3>Daftar Tugas & Agenda</h3>
+                        <button id="openModalTugas" class="btn-tambah">+ Buat Tugas Baru</button>
+                    </div>
+
+                    <div class="modal" id="modal-tugas">
+                        <div class="papan modal-create">
+                            <h3>Form Tugas Baru</h3>
+                            <form action="#" id="formulir-tugas">
+                                <label>Nama Kegiatan</label>
+                                <input type="text" id="nama-tugas" placeholder="Contoh: Mengerjakan Project, Nongkrong" required>
+
+                                <label>Deskripsi (Opsional)</label>
+                                <textarea id="desc-tugas" placeholder="Detail kegiatan..." rows="2"></textarea>
+
+                                <label>Orang yang terlibat</label>
+                                <select id="tugas-orang">
+                                    <option value="">-- Pilih Orang --</option>
+                                </select>
+
+                                <label>Kategori Relasi</label>
+                                <select id="tugas-kategori">
+                                    <option value="">-- Pilih Kategori --</option>
+                                </select>
+
+                                <label>Tenggat Waktu / Tanggal Acara</label>
+                                <input type="date" id="tugas-tenggat" required>
+
+                                <button type="button" onclick="simpanTugas()">Simpan Tugas</button>
+                            </form>
+                            <button id="closeModalTugas" class="btn-tutup">Batal</button>
+                        </div>
+                    </div>
+
+                    <div class="papan" style="background: transparent; border: none; box-shadow: none; padding: 0;">
+                        <div id="hasil-tugas" class="list-data">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <footer class="kaki-web">
+                <p>&copy; 2026 Database Teman</p>
+            </footer>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

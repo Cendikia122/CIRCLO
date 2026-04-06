@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circlo - Kelola Relasi Anda!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="logo-text">Circlo</a>
+        <button id="hamburger-landing" class="hamburger-landing">
+            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+        <div class="nav-links" id="nav-links">
+            <a href="app.html" class="btn-utama" style="padding: 10px 24px;">Login App</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1 class="reveal">Mengelola relasi anda dengan maksimal!</h1>
+        <p class="reveal">Simpan kontak, catat tipe kepribadian, sampai bikin jadwal nongkrong di satu tempat biar silaturahmi jalan terus dan wacana beneran kejadian.</p>
+        <div class="reveal">
+            <a href="app.html" class="btn-utama">Masuk ke Dashboard</a>
+        </div>
+    </header>
+
+    <section class="fitur-container">
+        <div class="fitur-card reveal">
+            <div class="ikon-fitur">🗂️</div>
+            <h3>Simpan Kontak</h3>
+            <p>Catat nomor WA, tanggal lahir, dan info penting temen lo biar gampang dicari pas lagi butuh.</p>
+        </div>
+        <div class="fitur-card reveal">
+            <div class="ikon-fitur">🧠</div>
+            <h3>Pahami Karakter</h3>
+            <p>Kelompokin temen berdasarkan sifatnya. Biar lo tau cara ngadepin dan komunikasi yang pas sama mereka.</p>
+        </div>
+        <div class="fitur-card reveal">
+            <div class="ikon-fitur">✅</div>
+            <h3>Jadwal & Tugas</h3>
+            <p>Bikin pengingat buat nugas bareng atau rencana nongkrong biar nggak ada lagi agenda yang kelewat.</p>
+        </div>
+    </section>
+
+    <section class="cara-kerja">
+        <h2 class="section-title reveal">Cara Pakainya Gampang Banget</h2>
+        <div class="langkah-container">
+            <div class="langkah-box reveal">
+                <div class="angka-langkah">01</div>
+                <h4>Login Simpel</h4>
+                <p>Cukup masukin saja nama anda di halaman awal. Sistem bakal langsung ngenalin dan menyapa anda!</p>
+            </div>
+            <div class="langkah-box reveal">
+                <div class="angka-langkah">02</div>
+                <h4>Atur Kategori</h4>
+                <p>Bikin pengelompokkan setiap anggota organisasi anda, terus atur tipe kepribadian dan kasih warna label biar rapi.</p>
+            </div>
+            <div class="langkah-box reveal">
+                <div class="angka-langkah">03</div>
+                <h4>Masukin Data</h4>
+                <p>Mulai catat data persahabatan anda. Asiknya, anda bisa langsung chat WA mereka dari web ini lho!</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-bawah reveal">
+        <h2>Yuk, Mulai Rapihin Data Teman Anda!</h2>
+        <p>Nggak usah dihafal semua di kepala. Pake web ini aja biar urusan pertemanan anda makin asik dan teratur.</p>
+        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+            <a href="app.html" class="btn-utama">Mulai Sekarang</a>
+        </div>
+    </section>
+
+    <footer class="kaki-web" style="position: relative; border-top: 1px solid #e5e7eb;">
+        <p>&copy; 2026 CIRCLO</p>
+    </footer>
+
+    <script>
+        // Logika Reveal Animasi Scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+
+        // Logika Hamburger Navbar Landing Page
+        const btnLanding = document.getElementById('hamburger-landing');
+        const navLinks = document.getElementById('nav-links');
+        if(btnLanding && navLinks) {
+            btnLanding.addEventListener('click', () => {
+                navLinks.classList.toggle('open');
+            });
+        }
+    </script>
+</body>
+</html>
